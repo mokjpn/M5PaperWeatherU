@@ -18,7 +18,7 @@ APIキー、WiFi接続情報は、include/secrets.h-example を参考に、inclu
 
 ### 設定方法
 1. `include/secrets.h` に Wi-Fi 情報、OpenWeather API キー、緯度経度、都市名、更新間隔を設定します。
-2. `platformio.ini` で使用する環境（`m5paper` または `PaperS3`）を選択します。
+2. `platformio.ini` で使用する環境（`m5paper`、`m5paper-lightsleep`、`PaperS3`）を選択します。
 3. 必要に応じて `data/icons` を更新し、`uploadfs` で反映します。
 4. ファームウェアを書き込みます（`upload`）。
 
@@ -27,7 +27,8 @@ APIキー、WiFi接続情報は、include/secrets.h-example を参考に、inclu
   OpenWeather API への接続は暫定的に `http://` を使用しています。
 
 ### アイコン
-- 作者はhttps://icooon-mono.com/ 様の素材を使用しましたが、再配布を避けるため、画像ファイルはリポジトリに同梱していません。`data/icons/README.md` の手順で各自作成してください。
+- 作者は [https://icooon-mono.com/](https://icooon-mono.com/) 様の素材を使用しましたが、再配布を避けるため、画像ファイルはリポジトリに同梱していません。
+  `data/icons/README.md` の手順で各自作成してください。
 
 ## English
 
@@ -44,8 +45,10 @@ APIキー、WiFi接続情報は、include/secrets.h-example を参考に、inclu
 - Wi-Fi network access
 
 ### Configuration
+Create `include/secrets.h` from `include/secrets.h-example` and fill in your values.
+
 1. Edit `include/secrets.h` with Wi-Fi credentials, OpenWeather API key, latitude/longitude, city name, and update interval.
-2. Select target environment in `platformio.ini` (`m5paper` or `PaperS3`).
+2. Select target environment in `platformio.ini` (`m5paper`, `m5paper-lightsleep`, or `PaperS3`).
 3. Optionally update `data/icons` and upload filesystem image with `uploadfs`.
 4. Upload firmware with `upload`.
 
@@ -54,5 +57,5 @@ APIキー、WiFi接続情報は、include/secrets.h-example を参考に、inclu
   Therefore this project currently uses `http://` for OpenWeather API as a temporary workaround.
 
 ### Icons
-- This repository does not include icon image files to avoid redistributing third-party assets.
+- The author used assets from [https://icooon-mono.com/](https://icooon-mono.com/), but this repository does not include icon image files to avoid redistributing third-party assets.
   Please create them locally by following `data/icons/README.md`.

@@ -1,12 +1,13 @@
 /*
  * 天気予報常時表示アプリケーション
  *
- * 本プログラムは M5Stack M5Paper 向けに設計されています。M5Unified
+ * 本プログラムは M5Paper / M5Paper S3 向けに設計されています。M5Unified
  * ライブラリと ArduinoJson ライブラリを用いて OpenWeatherMap の One
  * Call API から 7 日間の天気予報を取得し、電子ペーパー画面に描画し
  * ます。画面には最高気温・最低気温・降水確率・降水量のグラフと天気
- * アイコンを表示し、情報取得日時も併記します。更新は 6 時間毎に行
- * い、それ以外の時間は低消費電力モードで待機します。
+ * アイコンを表示し、情報取得日時も併記します。更新間隔は secrets.h の
+ * UPDATE_INTERVAL_SECONDS で設定し、それ以外の時間は低消費電力モード
+ * で待機します。
  *
  * 機密情報（Wi‑Fi SSID、パスワード、API キーなど）は include/
  * secrets.h 内にまとめてあり、このファイルを編集してご自身の環境に
@@ -166,7 +167,7 @@ static bool fetchWeather() {
         M5.Display.display();
         return false;
     }
-    // One Call API (2.5 or 3.0) で 7 日間の予報を取得します。minutely, hourly は除外
+    // One Call API 3.0 で 7 日間の予報を取得します。minutely, hourly は除外
     String url = String("http://api.openweathermap.org/data/3.0/onecall?lat=") + String(OPENWEATHER_LATITUDE, 4) +
                  "&lon=" + String(OPENWEATHER_LONGITUDE, 4) +
                  "&units=metric&lang=ja&exclude=minutely,hourly,alerts,current" +
@@ -236,7 +237,7 @@ static bool fetchWeather() {
         index++;
     }
 
-    // 取得時刻（ローカル）を記録する。RTCからシステム時刻を初期化済みなので、getLocalTimeで取得
+    // 取得時刻（ローカル）を記録する。NTP 同期済みならその時刻、未同期時は現在のローカル時刻を使用。
     struct tm currentLocalTime;
     if (getLocalTime(&currentLocalTime)) {
         lastFetchLocalTime = currentLocalTime;
@@ -808,11 +809,11 @@ void setup() {
     // 取得後に Wi‑Fi を切断して節電
     WiFi.disconnect(true);
     WiFi.mode(WIFI_OFF);
-    // 指定時間後にタイマで起床（deep sleep）。復帰後は setup() から再開される。
+    // 指定時間後にタイマで起床（通常は deep sleep、設定により light sleep）。復帰後は setup() から再開される。
     enterSleepFor(UPDATE_INTERVAL_SECONDS);
 }
 
 void loop() {
-    // deep sleep 復帰後はリセットされて setup() から再実行されるため、loop は待機のみ。
+    // スリープ復帰後は setup() から再実行されるため、loop は待機のみ。
     delay(1000);
 }
