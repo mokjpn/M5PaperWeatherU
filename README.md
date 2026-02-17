@@ -26,6 +26,7 @@
 
 ### アイコン
 - https://icooon-mono.com/ 様の素材を使用しています。
+- 画像ファイルはライセンス配慮のためリポジトリに同梱していません。`data/icons/README.md` の手順で各自作成してください。
 
 ## English
 
@@ -50,3 +51,7 @@
 ### Note
 - On PaperS3 (Arduino-ESP32 3.0.5), some HTTPClient builds reject HTTPS `begin()`.
   Therefore this project currently uses `http://` for OpenWeather API as a temporary workaround.
+
+### Icons
+- This repository does not include icon image files to avoid redistributing third-party assets.
+  Please create them locally by following `data/icons/README.md`.
