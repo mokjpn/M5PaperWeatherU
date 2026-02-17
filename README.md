@@ -14,6 +14,8 @@
 - OpenWeather API キー
 - Wi-Fi 接続環境
 
+APIキー、WiFi接続情報は、include/secrets.h-example を参考に、include/secrets.h として作成してください。
+
 ### 設定方法
 1. `include/secrets.h` に Wi-Fi 情報、OpenWeather API キー、緯度経度、都市名、更新間隔を設定します。
 2. `platformio.ini` で使用する環境（`m5paper` または `PaperS3`）を選択します。
@@ -25,8 +27,7 @@
   OpenWeather API への接続は暫定的に `http://` を使用しています。
 
 ### アイコン
-- https://icooon-mono.com/ 様の素材を使用しています。
-- 画像ファイルはライセンス配慮のためリポジトリに同梱していません。`data/icons/README.md` の手順で各自作成してください。
+- 作者はhttps://icooon-mono.com/ 様の素材を使用しましたが、再配布を避けるため、画像ファイルはリポジトリに同梱していません。`data/icons/README.md` の手順で各自作成してください。
 
 ## English
 
